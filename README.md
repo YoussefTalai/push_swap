@@ -15,6 +15,14 @@ Sorts a list of integers using **two stacks** and a limited set of operations, p
 - Special-case sorting for small inputs
 - Index + chunk-based algorithm for large inputs
 
+## How it works
+
+1. **Parse** (`parse/`): read the numbers (as separate arguments or one quoted string), reject errors and build stack A.
+2. **Index** (`sort/indexing.c`): replace each value by its rank so the algorithm works on 0…n-1.
+3. **Small inputs** (`sort/small.c`): hard-coded optimal moves for 2, 3, 4 and 5 numbers.
+4. **Large inputs** (`sort/large.c`, `chunk_tools.c`): push numbers to B in chunks of ranks, then push them back to A from largest to smallest, rotating the shortest way.
+5. Every operation (`tools/`) prints its name on stdout.
+
 ## Build & run
 
 ```bash
